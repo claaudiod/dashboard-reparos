@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Gestão de Reparos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Dashboard de Gestão de Reparos</h1>
+            <p>Sistema de Controle de Equipamentos</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="tab" onclick="switchTab('cadastro')">➕ Nova OS</button>
+            <button class="tab" onclick="switchTab('eletronicos')">💻 Eletrônicos</button>
+            <button class="tab" onclick="switchTab('motores')">⚙️ Motores</button>
+            <button class="tab" onclick="switchTab('atrasados')">⚠️ Atrasados</button>
+            <button class="tab" onclick="switchTab('historico')">📂 Histórico</button>
+        </div>
+
+        <div class="content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);" onclick="filtrarDashboard('entrada')">
+                        <h3>Deu Entrada</h3>
+                        <div class="number" id="stat-entrada">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);" onclick="filtrarDashboard('aguardando')">
+                        <h3>Aguardando Aprovação</h3>
+                        <div class="number" id="stat-aguardando">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);" onclick="filtrarDashboard('em-reparo')">
+                        <h3>Em Reparo</h3>
+                        <div class="number" id="stat-reparo">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);" onclick="filtrarDashboard('aprovado')">
+                        <h3>Aprovados</h3>
+                        <div class="number" id="stat-aprovado">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);" onclick="filtrarDashboard('atrasado')">
+                        <h3>Atrasados</h3>
+                        <div class="number" id="stat-atrasado">0</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 30px;">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4a5d23 0%, #3a4d13 100%);" onclick="filtrarDashboard('eletronico')">
+                        <h3>💻 Eletrônicos</h3>
+                        <div class="number" id="stat-eletronicos">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #636e72 0%, #4a5459 100%);" onclick="filtrarDashboard('motor')">
+                        <h3>⚙️ Motores</h3>
+                        <div class="number" id="stat-motores">0</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4a5fd8 0%, #5a3a88 100%);" onclick="filtrarDashboard('todos')">
+                        <h3>📋 Todos</h3>
+                        <div class="number" id="stat-todos">0</div>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 20px;" id="titulo-resumo">Resumo Recente</h2>
+                <div class="table-container" id="dashboard-table"></div>
+            </div>
+
+            <!-- Cadastro -->
+            <div id="cadastro" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Nova Ordem de Serviço</h2>
+                <form id="form-os">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nº OS</label>
+                            <input type="text" id="os-numero" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Entrada</label>
+                            <input type="date" id="os-entrada" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Data Limite</label>
+                            <input type="date" id="os-limite" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cliente</label>
+                            <input type="text" id="os-cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Equipamento</label>
+                            <input type="text" id="os-equipamento" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tipo de Equipamento</label>
+                        <select id="os-tipo" required>
+                            <option value="eletronico">💻 Eletrônico</option>
+                            <option value="motor">⚙️ Motor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="os-prioridade" required>
+                            <option value="baixa">🟢 Baixa</option>
+                            <option value="media">🟡 Média</option>
+                            <option value="alta">🔴 Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Defeito Relatado</label>
+                        <textarea id="os-defeito" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="os-status" required>
+                            <option value="entrada">Equipamento deu Entrada</option>
+                            <option value="aguardando">Aguardando Aprovação</option>
+                            <option value="em-reparo">Em Reparo</option>
+                            <option value="aprovado">Aprovado</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Cadastrar OS</button>
+                </form>
+            </div>
+
+            <!-- Eletrônicos -->
+            <div id="eletronicos" class="tab-content">
+                <h2 style="margin-bottom: 20px;">💻 Equipamentos Eletrônicos</h2>
+                <div class="table-container" id="eletronicos-table"></div>
+            </div>
+
+            <!-- Motores -->
+            <div id="motores" class="tab-content">
+                <h2 style="margin-bottom: 20px;">⚙️ Motores</h2>
+                <div class="table-container" id="motores-table"></div>
+            </div>
+
+            <!-- Atrasados -->
+            <div id="atrasados" class="tab-content">
+                <div class="alert alert-warning">
+                    <span style="font-size: 24px;">⚠️</span>
+                    <span><strong>Atenção!</strong> Equipamentos com prazo de entrega vencido.</span>
+                </div>
+                <div class="table-container" id="atrasados-table"></div>
+            </div>
+
+            <!-- Histórico -->
+            <div id="historico" class="tab-content">
+                <h2 style="margin-bottom: 20px;">📂 Histórico Completo de Reparos</h2>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px;">🔍 Filtros e Exportação</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Período</label>
+                            <select id="filtro-periodo" onchange="aplicarFiltros()">
+                                <option value="todos">Todos os períodos</option>
+                                <option value="mes">Último mês</option>
+                                <option value="trimestre">Último trimestre</option>
+                                <option value="ano">Último ano</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <select id="filtro-tipo-hist" onchange="aplicarFiltros()">
+                                <option value="todos">Todos os tipos</option>
+                                <option value="eletronico">Eletrônicos</option>
+                                <option value="motor">Motores</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="filtro-status-hist" onchange="aplicarFiltros()">
+                                <option value="todos">Todos os status</option>
+                                <option value="entrada">Deu Entrada</option>
+                                <option value="aguardando">Aguardando</option>
+                                <option value="em-reparo">Em Reparo</option>
+                                <option value="aprovado">Aprovado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="exportarCSV()">📥 Exportar CSV</button>
+                        <button class="btn btn-primary" onclick="exportarJSON()">📥 Exportar JSON</button>
+                        <button class="btn btn-primary" onclick="gerarRelatorio()">📊 Gerar Relatório</button>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <strong>📈 Estatísticas do Histórico:</strong>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">
+                        <div>Total de OS: <strong id="hist-total">0</strong></div>
+                        <div>Eletrônicos: <strong id="hist-eletronicos">0</strong></div>
+                        <div>Motores: <strong id="hist-motores">0</strong></div>
+                        <div>Aprovados: <strong id="hist-aprovados">0</strong></div>
+                    </div>
+                </div>
+
+                <div class="table-container" id="historico-table"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/funcoes.js"></script>
+    <script src="js/exportacao.js"></script>
+</body>
+</html>
